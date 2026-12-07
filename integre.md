@@ -1,35 +1,28 @@
 # Sharing the Fleur de Lys project
 
-The project is not currently a Git repository. Share the source through a **private GitHub repository** and transfer a **sanitized database dump separately**.
+The Git repository already exists at `https://github.com/khalil-feki/spa`, with `origin` configured. Check `git status` before pushing. The database dump should be transferred separately and only after sanitizing it.
 
-## 1. Prepare and push the source
+## 1. Verify and push the source
+
+Before sharing, confirm the GitHub repository is private and inspect `.env` locally. **`.env` is tracked in the remote repository and is not ignored.** Share it only if it contains development defaults and no actual credentials. If it contains real secrets, rotate them; deleting the file in a later commit does not erase it from Git history. `.env.example` is the configuration template.
 
 Run these commands in Git Bash:
 
 ```bash
-cd /c/Users/your pc name /Desktop/spa
-
-# Keep local secrets and database exports out of Git
-printf '\n# Local secrets and database exports\n/.env\n/*.sql\n/*.sql.gz\n' >> .gitignore
-
-git init -b main
-git add -A
-git status --short
-git diff --cached --stat
-git check-ignore -v .env
+cd /c/Users/death/Desktop/spa
+git status -sb
+git remote -v
 ```
 
-Review the staged files before committing. Confirm `.env` is ignored and not staged; commit `.env.example`, which is the template. The existing `.gitignore` already excludes local overrides, `vendor/`, and `var/`.
-
-Create an **empty private GitHub repository** (do not initialize it with another README), then:
+After checking `.env` and repository privacy, commit the updated instructions and push:
 
 ```bash
-git commit -m "Share spa project"
-git remote add origin https://github.com/YOURNAME/YOURREPO.git
-git push -u origin main
+git add integre.md
+git commit -m "Add PowerShell database export instructions"
+git push origin main
 ```
 
-Replace `YOURNAME/YOURREPO` with the private repository path. Do not push `.env`, credentials, or the database dump.
+The remote is already configured as `origin`; do not run `git init` or `git remote add` again. The existing `.gitignore` excludes local overrides, `vendor/`, and `var/`.
 
 ## 2. Export the Docker database
 
@@ -43,6 +36,19 @@ ls -lh ../spa-db.sql.gz
 ```
 
 Send `spa-db.sql.gz` separately using a secure method, not through a public repository. Only share data you have permission to share. If the database contains real client names, phone numbers, emails, bookings, password-reset tokens, or other personal data, anonymize a copy first; do not send the raw database.
+
+### PowerShell alternative (no `gzip`)
+
+If running in Windows PowerShell, create an uncompressed SQL dump inside the database container and copy it out. Run from the project folder:
+
+```powershell
+docker compose exec -T database sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --routines --triggers --databases spa > /tmp/spa-db.sql'
+if ($LASTEXITCODE -ne 0) { throw 'mysqldump failed' }
+docker compose cp database:/tmp/spa-db.sql ..\spa-db.sql
+Get-Item ..\spa-db.sql | Select-Object Name, Length
+```
+
+Send `spa-db.sql` separately using a secure method. It is not compressed.
 
 ## 3. Instructions for the recipient
 
@@ -63,6 +69,18 @@ docker compose ps
 ```
 
 The dump includes the `spa` database. Do not run fixtures after restoring it: the fixture command purges existing database records. To check the app, open <http://localhost:8091/en>.
+
+### Restore the uncompressed dump from PowerShell
+
+Save `spa-db.sql` next to the project folder, then run from the project folder:
+
+```powershell
+docker compose up -d database
+docker compose cp ..\spa-db.sql database:/tmp/spa-db.sql
+docker compose exec -T database sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" < /tmp/spa-db.sql'
+docker compose up -d --build
+docker compose ps
+```
 
 ### Fresh demo database instead of a restored copy
 
