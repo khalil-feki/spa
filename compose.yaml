@@ -3,6 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    command: ["sh", "-c", "if [ ! -f public/bundles/easyadmin/entrypoints.json ]; then rm -rf public/bundles/easyadmin && php bin/console assets:install public --no-interaction || exit $?; fi; exec php-fpm"]
     environment:
       DATABASE_URL: mysql://spa:spa-password@database:3306/spa?serverVersion=8.4&charset=utf8mb4
       MAILER_DSN: smtp://mailer:1025
