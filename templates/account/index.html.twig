@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'account.title'|trans }}{% endblock %}
+{% block body %}
+<section class="page-hero"><h1>{{ 'account.title'|trans }}</h1></section>
+<div class="account-shell">
+    <p><a class="outline-button" href="{{ path('app_account_profile', {_locale: app.request.locale}) }}">{{ 'account.edit_profile'|trans }} →</a></p>
+    <div class="account-grid">
+        <article class="account-card">
+            <h2>{{ 'account.bookings'|trans }}</h2>
+            {% if bookings|length %}
+                <ul>
+                    {% for booking in bookings %}
+                        <li><strong>{{ booking.slotStart|date('d/m/Y H:i') }}</strong><br>{{ booking.service.name }} — {{ ('booking.status.' ~ booking.status)|trans }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>{{ 'account.no_bookings'|trans }}</p>
+            {% endif %}
+        </article>
+        <article class="account-card">
+            <h2>{{ 'account.points'|trans }}</h2>
+            <p><strong>{{ account ? account.balance : 0 }}</strong> {{ 'account.points_label'|trans }}</p>
+            <ul>
+                {% for transaction in history %}
+                    <li>{{ transaction.createdAt|date('d/m/Y') }} — {{ transaction.points > 0 ? '+' ~ transaction.points : transaction.points }} · {{ transaction.reason }}</li>
+                {% else %}
+                    <li>{{ 'account.no_history'|trans }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+        <article class="account-card">
+            <h2>{{ 'account.rewards'|trans }}</h2>
+            {% for reward in rewards %}
+                <div>
+                    <strong>{{ reward.name|trans }}</strong>
+                    <p>{{ reward.pointsCost }} {{ 'account.points_cost'|trans }}</p>
+                    <form method="post" action="{{ path('app_reward_redeem', {_locale: app.request.locale, id: reward.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('redeem_' ~ reward.id) }}">
+                        <button>{{ 'account.exchange'|trans }}</button>
+                    </form>
+                </div>
+            {% else %}
+                <p>{{ 'account.no_rewards'|trans }}</p>
+            {% endfor %}
+        </article>
+        <article class="account-card">
+            <h2>{{ 'account.gift_card'|trans }}</h2>
+            <p>{{ 'account.gift_card_hint'|trans }}</p>
+            <form method="post" action="{{ path('app_gift_card_redeem', {_locale: app.request.locale}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('gift_card_redeem') }}">
+                <label>{{ 'account.gift_card_code'|trans }}<input name="gift_card_code" required maxlength="32" autocomplete="off"></label>
+                <button>{{ 'account.gift_card_redeem'|trans }}</button>
+            </form>
+        </article>
+    </div>
+</div>
+{% endblock %}

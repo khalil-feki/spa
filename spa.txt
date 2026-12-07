@@ -1,0 +1,380 @@
+# CAHIER DES CHARGES
+## Fleur de Lys Beauty & Spa — Site web officiel
+
+### 1. Présentation du projet
+
+Le projet consiste à concevoir et développer un site web professionnel, moderne et immersif pour **Fleur de Lys Beauty & Spa**. Le site doit représenter l'identité luxueuse de l'établissement, présenter ses prestations et ses différents espaces, mettre en valeur ses réalisations et permettre aux clientes de réserver facilement leurs rendez-vous.
+
+L'objectif est de créer une véritable expérience digitale, et non un simple site vitrine. L'interface doit transmettre une impression de luxe, de sérénité, de féminité et de professionnalisme, tout en restant simple à utiliser.
+
+### 2. Identité visuelle et direction artistique
+
+Le site utilisera exclusivement un thème sombre.
+
+**Palette générale :**
+- Noir profond.
+- Anthracite.
+- Gris foncé.
+- Gris argenté.
+- Argent pour les détails, les bordures, les textes secondaires et les éléments graphiques.
+
+Aucun mode clair ne sera proposé dans cette version.
+
+**Style souhaité :**
+- Luxe minimaliste et cinématique.
+- Esthétique féminine et raffinée.
+- Grandes images et vidéos de qualité.
+- Typographie élégante et hiérarchie visuelle claire.
+- Transitions fluides et animations immersives.
+- Espaces généreux entre les sections.
+- Effets subtils au survol des images et des boutons.
+
+Le résultat doit être cohérent sur toutes les pages : aucune section ne doit donner l'impression d'appartenir à un autre site.
+
+### 3. Structure générale et navigation
+
+Le site comprendra les sections et pages suivantes :
+
+1. Accueil.
+2. À propos / Notre Univers.
+3. Nos Soins.
+4. Nos Réalisations.
+5. Nos Espaces.
+6. Mariage.
+7. Réservation.
+8. Contact.
+
+La navigation devra permettre d'accéder facilement aux différentes parties du site. Le menu sera élégant, discret et adapté aux ordinateurs, tablettes et téléphones.
+
+### 4. Page d'accueil
+
+La page d'accueil sera la partie la plus importante du site. Elle devra présenter immédiatement l'identité de Fleur de Lys.
+
+**4.1. Hero section**
+
+- Une vidéo de haute qualité en arrière-plan.
+- Le nom Fleur de Lys Beauty & Spa.
+- Une phrase d'accroche élégante.
+- Un bouton permettant d'accéder aux prestations ou à la réservation.
+- Une transition fluide vers la suite du site.
+
+Après cette introduction vidéo, un slider d'images de haute qualité sera présenté afin de conserver une expérience visuelle dynamique.
+
+**4.2. Notre Univers**
+
+Cette section présentera l'établissement et son identité à travers plusieurs images avec des transitions cinématiques.
+
+Elle comprendra :
+- Une présentation de Fleur de Lys.
+- Une courte description de sa philosophie.
+- Plusieurs images authentiques.
+- Des animations lors du défilement.
+
+**4.3. Nos Soins**
+
+La section combinera trois modes de présentation :
+- Des cartes présentant les prestations.
+- De grandes images avec des effets au survol.
+- Des catégories donnant accès à des pages ou espaces détaillés.
+
+Les catégories pourront comprendre :
+- Coiffure.
+- Soins du visage.
+- Soins du corps.
+- Spa et hammam.
+- Onglerie.
+- Maquillage.
+- Beauté.
+- Prestations mariée.
+
+Les prestations, descriptions, tarifs et durées devront être administrables. Les informations commerciales définitives seront celles communiquées par Fleur de Lys.
+
+**4.4. Nos Réalisations**
+
+Cette section devra être une partie majeure et particulièrement visible du site.
+
+Elle présentera les travaux et prestations réalisés par Fleur de Lys sous forme de galerie composée de photos et de vidéos.
+
+Fonctionnement souhaité :
+- Présenter une réalisation à la fois dans une mise en page cinématique.
+- Permettre de faire défiler verticalement les réalisations.
+- Ajouter des indicateurs de progression ou de position.
+- Utiliser de grandes images et vidéos.
+- Prévoir des transitions élégantes entre les réalisations.
+- Permettre de consulter davantage de réalisations en continuant le défilement.
+
+Pour les vidéos :
+1. Une image fixe sera affichée initialement.
+2. Au survol, la vidéo se lancera en aperçu, sans son.
+3. Au clic, l'utilisateur sera redirigé vers la publication Instagram correspondante.
+
+Les liens Instagram devront pointer vers les publications exactes, et non simplement vers le profil général.
+
+Les médias utilisés devront provenir de Fleur de Lys ou être fournis et autorisés par l'établissement.
+
+**4.5. Nos Espaces**
+
+Les établissements seront présentés dans des cartes élégantes, avec une grande image représentative pour chaque lieu.
+
+Les lieux prévus dans la conception sont :
+- Menzah 8.
+- Lac 2.
+- La Marsa.
+
+La section pourra fonctionner comme un slider permettant de passer d'un établissement à l'autre.
+
+Chaque carte devra pouvoir afficher :
+- Le nom de l'établissement.
+- Une grande image.
+- L'adresse.
+- Les horaires.
+- Les coordonnées de contact.
+- Un bouton pour accéder à la réservation.
+
+Les adresses et informations définitives devront être validées par Fleur de Lys.
+
+**4.6. Mariage**
+
+La prestation Mariage sera présentée sous forme d'une section dédiée sur la page d'accueil, sans créer une page indépendante dans la navigation initiale.
+
+Elle pourra comprendre :
+- Une grande image ou vidéo élégante.
+- Une présentation des prestations mariée.
+- Des photos de réalisations.
+- Un bouton de réservation ou de contact.
+
+**4.7. Instagram**
+
+La section Instagram devra rester minimaliste et élégante, sans reproduire un deuxième catalogue de photos déjà présenté dans Nos Réalisations.
+
+Elle comprendra :
+- Le logo Instagram.
+- Le compte @fleurdelyspa.
+- Une courte phrase invitant les visiteurs à découvrir davantage de réalisations.
+- Un bouton redirigeant vers le compte Instagram officiel.
+
+### 5. Réservation en ligne
+
+Le système de réservation devra être simple, pratique et fonctionnel.
+
+Deux moyens de réservation seront proposés :
+
+**5.1. Formulaire de réservation**
+
+La cliente pourra :
+- Choisir un établissement.
+- Choisir une catégorie de prestation.
+- Sélectionner une prestation.
+- Choisir une date.
+- Consulter les créneaux disponibles.
+- Sélectionner un horaire.
+- Saisir son nom, son numéro de téléphone et les informations nécessaires.
+- Envoyer sa demande de réservation.
+
+Le système devra vérifier les disponibilités avant d'enregistrer une réservation afin d'éviter les doubles réservations.
+
+**5.2. Réservation via WhatsApp**
+
+Un bouton WhatsApp sera accessible depuis les pages importantes du site.
+
+Il permettra à la cliente de contacter directement l'établissement pour demander des informations ou organiser un rendez-vous.
+
+**5.3. Calendrier des disponibilités**
+
+Un calendrier permettra d'afficher les jours et horaires disponibles selon :
+- L'établissement.
+- La prestation.
+- La durée de la prestation.
+- Les horaires de travail.
+- Les réservations déjà enregistrées.
+
+Les créneaux indisponibles ne devront pas pouvoir être réservés.
+
+Les réservations pourront avoir différents statuts : en attente, confirmée, annulée ou terminée.
+
+### 6. Programme de fidélité et avantages clients
+
+Le site devra intégrer un système de fidélité.
+
+Les clientes pourront bénéficier de points de fidélité selon les règles définies par l'établissement.
+
+Le système devra permettre :
+- L'accumulation de points.
+- La consultation du solde de points.
+- La consultation de l'historique des points.
+- L'utilisation des points pour obtenir des récompenses.
+- La gestion des promotions et offres spéciales.
+
+**Cartes cadeaux :**
+
+Les cartes cadeaux devront être obtenues ou échangées à l'aide des points de fidélité, et non achetées avec de l'argent réel sur le site.
+
+**Promotions :**
+- Codes promotionnels.
+- Offres spéciales.
+- Offres d'anniversaire.
+- Récompenses liées à la fidélité.
+
+Les règles, conditions et dates de validité seront configurables depuis l'administration.
+
+### 7. Espace client
+
+Le site devra permettre aux clientes de retrouver les informations utiles relatives à leur activité.
+
+Les fonctionnalités prévues comprennent :
+- Consultation des réservations.
+- Historique des rendez-vous.
+- Suivi des points de fidélité.
+- Consultation des récompenses.
+- Utilisation des cartes cadeaux et avantages disponibles.
+- Gestion des informations personnelles.
+
+La réservation devra également rester possible sans création de compte, afin de ne pas imposer une inscription aux nouvelles clientes.
+
+### 8. Interface d'administration
+
+Une interface d'administration complète sera développée afin que l'équipe Fleur de Lys puisse gérer le contenu du site sans intervention technique pour chaque modification.
+
+L'administration devra permettre de gérer :
+
+**Contenu et médias**
+- Photos.
+- Vidéos.
+- Slider de la page d'accueil.
+- Hero vidéo.
+- Réalisations.
+- Publications et liens Instagram.
+- Textes et descriptions.
+- Bannières et sections de la page d'accueil.
+
+**Prestations**
+- Catégories.
+- Noms des prestations.
+- Descriptions.
+- Prix.
+- Durées.
+- Images.
+- Disponibilités.
+
+**Établissements**
+- Nom.
+- Adresse.
+- Coordonnées.
+- Horaires.
+- Images.
+- Informations de contact.
+
+**Réservations**
+- Consultation des demandes.
+- Confirmation.
+- Annulation.
+- Modification.
+- Consultation du calendrier.
+- Gestion des disponibilités.
+
+**Fidélité et promotions**
+- Points de fidélité.
+- Récompenses.
+- Cartes cadeaux.
+- Codes promotionnels.
+- Offres d'anniversaire.
+- Conditions et dates de validité.
+
+**Autres éléments**
+- Témoignages clients.
+- Informations de contact.
+- Réseaux sociaux.
+- Contenu multilingue.
+- Comptes et rôles des utilisateurs.
+
+### 9. Gestion des utilisateurs et sécurité
+
+Le système devra distinguer plusieurs types d'utilisateurs :
+
+- Administrateur : accès complet à la gestion du site.
+- Employé : accès limité aux fonctionnalités nécessaires à son travail.
+- Cliente : accès à ses informations et fonctionnalités personnelles.
+
+La sécurité devra inclure :
+- Authentification sécurisée.
+- Gestion des rôles et permissions.
+- Protection des formulaires.
+- Validation des données.
+- Protection contre les accès non autorisés.
+- Protection des données personnelles.
+- Prévention des doubles réservations.
+- Journalisation des opérations administratives importantes.
+
+### 10. Langues
+
+Le site devra être disponible en trois langues :
+- Français.
+- Arabe.
+- Anglais.
+
+La version arabe devra prendre en charge l'affichage RTL (de droite à gauche).
+
+Les textes, prestations et informations devront pouvoir être administrés dans les différentes langues.
+
+### 11. Technologies et architecture proposées
+
+Une architecture web moderne et maintenable sera utilisée.
+
+**Backend :**
+- Symfony.
+- PHP.
+- MySQL.
+
+**Frontend :**
+- HTML5.
+- CSS3.
+- JavaScript.
+- Twig.
+- Animations et transitions adaptées à l'expérience cinématique.
+
+**Administration :**
+- EasyAdmin ou une interface d'administration personnalisée.
+
+L'architecture devra séparer clairement les fonctionnalités, les données, les utilisateurs et les interfaces.
+
+### 12. Exigences techniques et qualité
+
+Le site devra :
+- Être responsive sur ordinateur, tablette et mobile.
+- Charger rapidement malgré les médias visuels.
+- Optimiser les images et vidéos.
+- Utiliser des formats adaptés au web.
+- Avoir une navigation fluide.
+- Être accessible et lisible.
+- Être optimisé pour le référencement naturel (SEO).
+- Gérer correctement les erreurs et les formulaires.
+- Protéger les données et les accès.
+- Être facile à maintenir et à faire évoluer.
+
+Les animations devront rester fluides et ne pas empêcher l'utilisation du site sur les appareils moins puissants.
+
+### 13. Déploiement et mise en production
+
+Le projet devra être préparé pour une mise en ligne réelle.
+
+Cela comprend :
+- Configuration du serveur.
+- Configuration de PHP et de la base de données.
+- Nom de domaine et certificat HTTPS.
+- Configuration des variables d'environnement et des secrets.
+- Gestion du stockage des médias.
+- Sauvegarde et restauration de la base de données.
+- Journalisation des erreurs.
+- Documentation d'installation et de déploiement.
+
+### 14. Résultat attendu
+
+Le résultat final devra être un site web complet, élégant, immersif et fonctionnel qui représente fidèlement l'identité de Fleur de Lys Beauty & Spa.
+
+Il devra réunir trois objectifs essentiels :
+
+1. **Image de marque :** offrir une expérience visuelle luxueuse, cinématique et mémorable.
+2. **Expérience cliente :** présenter les prestations et réalisations, faciliter la découverte des établissements et permettre une réservation simple.
+3. **Gestion professionnelle :** fournir à l'équipe une administration complète pour gérer les contenus, les prestations, les établissements, les réservations et les avantages clients.
+
+Le site ne devra pas être une simple maquette graphique : les fonctionnalités de réservation, de gestion et d'administration devront être réellement opérationnelles.

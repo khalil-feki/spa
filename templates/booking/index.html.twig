@@ -1,0 +1,535 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'booking.title'|trans }} — Fleur de Lys{% endblock %}
+{% block body %}
+<section class="appointment-page">
+    <div class="appointment-heading">
+        <span>{{ 'booking.eyebrow'|trans }}</span>
+        <h1>{{ 'booking.title'|trans }}</h1>
+        <p>{{ 'booking.intro'|trans }}</p>
+    </div>
+    <form method="post" class="appointment-card" id="booking-form" novalidate>
+        <input type="hidden" name="_token" value="{{ csrf_token('booking_submit') }}">
+        <input type="hidden" name="date" id="date">
+        <input type="hidden" name="slot" id="slot">
+        <aside class="appointment-sidebar">
+            <div class="appointment-brand"><span class="brand-mark">⚜</span><strong>FLEUR DE LYS</strong><small>BEAUTY &amp; SPA</small></div>
+            <div class="appointment-welcome">
+                <span class="appointment-avatar">⚜</span>
+                <small>{{ 'booking.welcome'|trans }}</small>
+                <h2>{{ customer ? (customer.fullName ?: customer.email) : 'Fleur de Lys' }}</h2>
+                <p>{{ 'booking.sidebar_hint'|trans }}</p>
+            </div>
+            <div class="appointment-summary">
+                <span>{{ 'booking.your_selection'|trans }}</span>
+                <p id="summary-location">{{ 'booking.no_location'|trans }}</p>
+                <p id="summary-service">{{ 'booking.no_service'|trans }}</p>
+                <p id="summary-employee">{{ 'booking.no_employee'|trans }}</p>
+            </div>
+            <ol class="appointment-steps">
+                <li class="active" data-step-indicator="1"><span>1</span>{{ 'booking.step_schedule'|trans }}</li>
+                <li data-step-indicator="2"><span>2</span>{{ 'booking.step_details'|trans }}</li>
+                <li data-step-indicator="3"><span>3</span>{{ 'booking.step_confirm'|trans }}</li>
+            </ol>
+        </aside>
+
+        <section class="appointment-main">
+            <div class="appointment-step-panel" data-step-panel="1">
+                <header class="appointment-title">
+                    <div><span>{{ 'booking.step_label'|trans }} 01 / 03</span><h2>{{ 'booking.choose_datetime'|trans }}</h2><p>{{ 'booking.choose_datetime_hint'|trans }}</p></div>
+                </header>
+                <div class="appointment-selectors">
+                    <label>{{ 'booking.establishment'|trans }}
+                        <select name="etablissement" id="etablissement">
+                            <option value="">{{ 'booking.choose'|trans }}</option>
+                            {% for e in etablissements %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
+                        </select>
+                    </label>
+                    <label>{{ 'booking.category'|trans }}
+                        <select name="category" id="category">
+                            <option value="">{{ 'booking.choose'|trans }}</option>
+                            {% for c in categories %}<option value="{{ c.id }}">{{ c.name|trans }}</option>{% endfor %}
+                        </select>
+                    </label>
+                    <label>{{ 'booking.service'|trans }}
+                        <select name="service" id="service" disabled><option value="">{{ 'booking.choose_category'|trans }}</option></select>
+                    </label>
+                    <label>{{ 'booking.employee'|trans }}
+                        <select name="employee" id="employee" disabled>
+                            <option value="">{{ 'booking.choose_employee'|trans }}</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="appointment-calendar-layout">
+                    <section class="calendar-panel">
+                        <div class="calendar-header">
+                            <div><span>{{ 'booking.pick_date'|trans }}</span><h3 id="calendar-month"></h3></div>
+                            <div class="calendar-controls"><button type="button" id="month-prev" aria-label="{{ 'booking.previous_month'|trans }}">‹</button><button type="button" id="month-next" aria-label="{{ 'booking.next_month'|trans }}">›</button></div>
+                        </div>
+                        <div class="calendar-grid calendar-weekdays" id="calendar-weekdays"></div>
+                        <div class="calendar-grid" id="calendar-days"></div>
+                        <p class="calendar-legend"><span></span>{{ 'booking.available_dates'|trans }}</p>
+                    </section>
+                    <section class="times-panel">
+                        <div class="times-heading"><span>{{ 'booking.available_times'|trans }}</span><strong id="selected-date-label">{{ 'booking.select_day'|trans }}</strong></div>
+                        <div id="slots" class="time-slots"><p class="appointment-empty">{{ 'booking.choose_hint'|trans }}</p></div>
+                        <div class="schedule-legend"><span class="legend-free"></span>{{ 'booking.available'|trans }}<span class="legend-busy"></span>{{ 'booking.busy'|trans }}</div>
+                    </section>
+                </div>
+                <div class="appointment-actions"><p id="schedule-message" role="status"></p><button class="appointment-button" type="button" id="continue-details">{{ 'booking.continue'|trans }} <span>→</span></button></div>
+            </div>
+
+            <div class="appointment-step-panel" data-step-panel="2" hidden>
+                <header class="appointment-title">
+                    <div><span>{{ 'booking.step_label'|trans }} 02 / 03</span><h2>{{ 'booking.your_details'|trans }}</h2><p>{{ 'booking.details_hint'|trans }}</p></div>
+                </header>
+                <div class="appointment-picked" id="appointment-picked"></div>
+                {% if customer %}
+                    <div class="appointment-customer"><strong>{{ customer.fullName ?: customer.email }}</strong><span>{{ customer.email }}</span><span>{{ customer.phone ?: 'booking.add_phone'|trans }}</span></div>
+                    {% if not customer.phone %}<label class="details-field">{{ 'booking.phone'|trans }}<input name="phone" maxlength="30" autocomplete="tel" data-contact-required></label>{% endif %}
+                {% else %}
+                    <div class="appointment-contact-grid">
+                        <label class="details-field">{{ 'booking.name'|trans }}<input name="name" maxlength="120" autocomplete="name" data-contact-required></label>
+                        <label class="details-field">{{ 'booking.phone_guest'|trans }}<input name="phone" maxlength="30" autocomplete="tel" data-contact-required></label>
+                        <label class="details-field">{{ 'booking.email'|trans }}<input type="email" name="email" autocomplete="email"></label>
+                    </div>
+                {% endif %}
+                <label class="details-field">{{ 'booking.notes'|trans }}<textarea name="notes" rows="3"></textarea></label>
+                <section class="booking-promotion" aria-labelledby="booking-promotion-title">
+                    <h3 id="booking-promotion-title">{{ 'booking.offer'|trans }}</h3>
+                    <label class="details-field">{{ 'booking.offer'|trans }}
+                        <select name="offer" id="offer">
+                            <option value="">{{ 'booking.no_offer'|trans }}</option>
+                            {% for offer in offers %}
+                                <option value="{{ offer.id }}">{{ offer.title }} — {{ offer.discountPercent }}%</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="details-field">{{ 'booking.promo_code'|trans }}
+                        <input name="promo_code" id="promo-code" maxlength="32" autocomplete="off">
+                    </label>
+                    <button type="button" class="appointment-back" id="apply-promotion">{{ 'booking.apply_promotion'|trans }}</button>
+                    <p id="promotion-message" role="status" aria-live="polite"></p>
+                    <p id="promotion-preview" hidden></p>
+                </section>
+                <div class="appointment-actions"><p id="contact-message" role="status"></p><button class="appointment-back" type="button" id="back-schedule">← {{ 'booking.back'|trans }}</button><button class="appointment-button" type="button" id="continue-confirm">{{ 'booking.review'|trans }} <span>→</span></button></div>
+            </div>
+
+            <div class="appointment-step-panel" data-step-panel="3" hidden>
+                <header class="appointment-title">
+                    <div><span>{{ 'booking.step_label'|trans }} 03 / 03</span><h2>{{ 'booking.review_title'|trans }}</h2><p>{{ 'booking.review_hint'|trans }}</p></div>
+                </header>
+                <div class="appointment-review" id="appointment-review"></div>
+                <div class="appointment-actions"><button class="appointment-back" type="button" id="back-details">← {{ 'booking.back'|trans }}</button><button class="appointment-button" type="submit">{{ 'booking.submit'|trans }} <span>→</span></button></div>
+            </div>
+        </section>
+    </form>
+</section>
+<script>
+(() => {
+    const form = document.querySelector('#booking-form');
+    const category = document.querySelector('#category');
+    const service = document.querySelector('#service');
+    const establishment = document.querySelector('#etablissement');
+    const employee = document.querySelector('#employee');
+    const dateInput = document.querySelector('#date');
+    const slotInput = document.querySelector('#slot');
+    const slots = document.querySelector('#slots');
+    const days = document.querySelector('#calendar-days');
+    const offerSelect = document.querySelector('#offer');
+    const promoCodeInput = document.querySelector('#promo-code');
+    const promotionMessage = document.querySelector('#promotion-message');
+    const promotionPreview = document.querySelector('#promotion-preview');
+    const applyPromotionButton = document.querySelector('#apply-promotion');
+    const promotionQuoteUrl = '{{ path('app_booking_promotion_quote', {_locale: app.request.locale})|e('js') }}';
+    const locale = document.documentElement.lang || 'fr';
+    const messages = {
+        choose: '{{ 'booking.choose'|trans|e('js') }}',
+        chooseHint: '{{ 'booking.choose_hint'|trans|e('js') }}',
+        chooseCategory: '{{ 'booking.choose_category'|trans|e('js') }}',
+        loadingServices: '{{ 'booking.loading_services'|trans|e('js') }}',
+        loadingSlots: '{{ 'booking.loading_slots'|trans|e('js') }}',
+        unavailable: '{{ 'booking.unavailable'|trans|e('js') }}',
+        slotsError: '{{ 'booking.slots_error'|trans|e('js') }}',
+        timeout: '{{ 'booking.timeout'|trans|e('js') }}',
+        retry: '{{ 'booking.retry'|trans|e('js') }}',
+        busy: '{{ 'booking.busy'|trans|e('js') }}',
+        available: '{{ 'booking.available'|trans|e('js') }}',
+        chooseDateFirst: '{{ 'booking.choose_date_first'|trans|e('js') }}',
+        chooseAll: '{{ 'booking.choose_all'|trans|e('js') }}',
+        chooseSlot: '{{ 'booking.choose_slot'|trans|e('js') }}',
+        fillContact: '{{ 'booking.fill_contact'|trans|e('js') }}',
+        location: '{{ 'booking.establishment'|trans|e('js') }}',
+        treatment: '{{ 'booking.service'|trans|e('js') }}',
+        specialist: '{{ 'booking.employee'|trans|e('js') }}',
+        appointmentDate: '{{ 'booking.date'|trans|e('js') }}',
+        appointmentTime: '{{ 'booking.time'|trans|e('js') }}',
+        name: '{{ 'booking.name'|trans|e('js') }}',
+        phone: '{{ 'booking.phone_guest'|trans|e('js') }}',
+        email: '{{ 'booking.email'|trans|e('js') }}',
+        step1: '{{ 'booking.step_schedule'|trans|e('js') }}',
+        step2: '{{ 'booking.step_details'|trans|e('js') }}',
+        step3: '{{ 'booking.step_confirm'|trans|e('js') }}',
+        noName: '{{ 'booking.no_location'|trans|e('js') }}',
+        noService: '{{ 'booking.no_service'|trans|e('js') }}',
+        noEmployee: '{{ 'booking.no_employee'|trans|e('js') }}',
+        promotion: '{{ 'booking.offer'|trans|e('js') }}',
+        price: '{{ 'booking.final_price'|trans|e('js') }}',
+        promotionInvalid: '{{ 'booking.promotion_invalid'|trans|e('js') }}',
+        promotionApplied: '{{ 'booking.promotion_applied'|trans({'%title%':'%title%', '%discount%':'%discount%', '%price%':'%price%'})|e('js') }}'
+    };
+    const monthFormatter = new Intl.DateTimeFormat(locale, {month: 'long', year: 'numeric'});
+    const dayFormatter = new Intl.DateTimeFormat(locale, {day: 'numeric', month: 'long', year: 'numeric'});
+    const weekdaysFormatter = new Intl.DateTimeFormat(locale, {weekday: 'short'});
+    let monthCursor = new Date();
+    monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth(), 1);
+    let activeRequest;
+    let activePromotionQuote;
+
+    function clearPromotionQuote() {
+        activePromotionQuote = null;
+        promotionMessage.textContent = '';
+        promotionPreview.textContent = '';
+        promotionPreview.hidden = true;
+    }
+
+    async function updatePromotionQuote() {
+        const code = promoCodeInput.value.trim();
+        const offerId = offerSelect.value;
+        if (!code && !offerId) {
+            clearPromotionQuote();
+            return true;
+        }
+        if ((code && offerId) || !service.value) {
+            clearPromotionQuote();
+            promotionMessage.textContent = messages.promotionInvalid;
+            return false;
+        }
+
+        const query = new URLSearchParams({service: service.value});
+        if (code) query.set('code', code);
+        if (offerId) query.set('offer', offerId);
+        try {
+            const response = await fetch(`${promotionQuoteUrl}?${query}`, {headers: {Accept: 'application/json'}});
+            const quote = await response.json();
+            if (!response.ok || !Number.isInteger(quote.discountPercent) || typeof quote.finalPrice !== 'string') {
+                throw new Error('Invalid promotion quote');
+            }
+            activePromotionQuote = quote;
+            promotionMessage.textContent = messages.promotionApplied
+                .replace('%title%', quote.title || '')
+                .replace('%discount%', String(quote.discountPercent))
+                .replace('%price%', quote.finalPrice);
+            promotionPreview.textContent = `${messages.price}: ${quote.finalPrice}`;
+            promotionPreview.hidden = false;
+            return true;
+        } catch (error) {
+            clearPromotionQuote();
+            promotionMessage.textContent = messages.promotionInvalid;
+            return false;
+        }
+    }
+
+    function clearSlot() {
+        slotInput.value = '';
+        document.querySelectorAll('.time-slot').forEach(button => button.classList.remove('selected'));
+    }
+
+    function resetAvailability() {
+        dateInput.value = '';
+        clearSlot();
+        document.querySelector('#selected-date-label').textContent = '{{ 'booking.select_day'|trans|e('js') }}';
+        slots.innerHTML = `<p class="appointment-empty">${messages.chooseHint}</p>`;
+        renderCalendar();
+    }
+
+    function updateSummary() {
+        document.querySelector('#summary-location').textContent = establishment.selectedOptions[0]?.value ? establishment.selectedOptions[0].textContent : messages.noName;
+        document.querySelector('#summary-service').textContent = service.selectedOptions[0]?.value ? service.selectedOptions[0].textContent : messages.noService;
+        document.querySelector('#summary-employee').textContent = employee.selectedOptions[0]?.value ? employee.selectedOptions[0].textContent : messages.noEmployee;
+    }
+
+    function renderCalendar() {
+        document.querySelector('#calendar-month').textContent = monthFormatter.format(monthCursor);
+        const weekdays = document.querySelector('#calendar-weekdays');
+        weekdays.replaceChildren();
+        const monday = new Date(2024, 0, 1);
+        for (let i = 0; i < 7; i++) {
+            const date = new Date(monday);
+            date.setDate(monday.getDate() + i);
+            const cell = document.createElement('span');
+            cell.textContent = weekdaysFormatter.format(date);
+            weekdays.appendChild(cell);
+        }
+
+        days.replaceChildren();
+        const firstWeekday = (monthCursor.getDay() + 6) % 7;
+        const numberOfDays = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 0).getDate();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        for (let blank = 0; blank < firstWeekday; blank++) {
+            const spacer = document.createElement('span');
+            spacer.className = 'calendar-spacer';
+            days.appendChild(spacer);
+        }
+        for (let number = 1; number <= numberOfDays; number++) {
+            const day = new Date(monthCursor.getFullYear(), monthCursor.getMonth(), number);
+            const value = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(number).padStart(2, '0')}`;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'calendar-day';
+            button.textContent = number;
+            button.dataset.date = value;
+            if (day < today) {
+                button.disabled = true;
+                button.classList.add('past');
+            } else {
+                button.addEventListener('click', () => selectDate(value, button));
+            }
+            if (value === dateInput.value) button.classList.add('selected');
+            days.appendChild(button);
+        }
+        const previous = document.querySelector('#month-prev');
+        previous.disabled = monthCursor.getFullYear() === today.getFullYear() && monthCursor.getMonth() === today.getMonth();
+    }
+
+    async function selectDate(value, button) {
+        if (!establishment.value || !service.value || !employee.value) {
+            document.querySelector('#schedule-message').textContent = messages.chooseAll;
+            return;
+        }
+        dateInput.value = value;
+        clearSlot();
+        document.querySelectorAll('.calendar-day').forEach(day => day.classList.remove('selected'));
+        button.classList.add('selected');
+        document.querySelector('#selected-date-label').textContent = dayFormatter.format(new Date(`${value}T12:00:00`));
+        if (activeRequest) activeRequest.abort();
+        const controller = new AbortController();
+        activeRequest = controller;
+        let timedOut = false;
+        const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 12000);
+        slots.innerHTML = `<p class="appointment-empty">${messages.loadingSlots}</p>`;
+        document.querySelector('#schedule-message').textContent = '';
+        try {
+            const query = new URLSearchParams({etablissement: establishment.value, service: service.value, employee: employee.value, date: value});
+            const response = await fetch(`{{ path('app_booking_slots', {_locale: app.request.locale}) }}?${query}`, {headers: {Accept: 'application/json'}, signal: controller.signal});
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            if (controller !== activeRequest) return;
+            if (!Array.isArray(data.slots) || !Array.isArray(data.busy)) throw new Error('Invalid slot response');
+            slots.replaceChildren();
+            const available = new Set(data.slots);
+            const busy = data.busy.map(item => ({
+                start: String(item.slotStart).replace('T', ' ').slice(0, 16),
+                end: String(item.slotEnd).replace('T', ' ').slice(0, 16),
+                name: item.employeeName || employee.selectedOptions[0].textContent
+            }));
+            for (let hour = 9; hour < 19; hour++) {
+                for (const minute of [0, 30]) {
+                    const time = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+                    const key = `${value} ${time}`;
+                    const busyItem = busy.find(item => key >= item.start && key < item.end);
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.className = 'time-slot';
+                    if (busyItem) {
+                        cell.classList.add('busy');
+                        cell.disabled = true;
+                        cell.innerHTML = `<strong>${time}</strong><small>${messages.busy}</small><em>${busyItem.name}</em>`;
+                    } else if (available.has(key)) {
+                        cell.innerHTML = `<strong>${time}</strong><small>${messages.available}</small>`;
+                        cell.addEventListener('click', () => {
+                            clearSlot();
+                            cell.classList.add('selected');
+                            slotInput.value = key;
+                        });
+                    } else {
+                        cell.classList.add('unavailable');
+                        cell.disabled = true;
+                        cell.innerHTML = `<strong>${time}</strong><small>—</small>`;
+                    }
+                    slots.appendChild(cell);
+                }
+            }
+            if (available.size === 0 && busy.length === 0) {
+                slots.innerHTML = `<p class="appointment-empty">${messages.unavailable}</p>`;
+            }
+        } catch (error) {
+            if (controller !== activeRequest) return;
+            const message = error.name === 'AbortError' && timedOut ? messages.timeout : messages.slotsError;
+            slots.innerHTML = '';
+            const errorText = document.createElement('p');
+            errorText.className = 'appointment-empty';
+            errorText.textContent = message;
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.className = 'appointment-back';
+            retry.textContent = messages.retry;
+            retry.addEventListener('click', () => selectDate(value, button));
+            slots.append(errorText, retry);
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
+
+    async function loadServices() {
+        if (activeRequest) activeRequest.abort();
+        service.disabled = true;
+        service.innerHTML = `<option value="">${messages.loadingServices}</option>`;
+        resetAvailability();
+        clearPromotionQuote();
+        try {
+            const query = new URLSearchParams({category: category.value});
+            const response = await fetch(`{{ path('app_booking_services', {_locale: app.request.locale}) }}?${query}`, {headers: {Accept: 'application/json'}});
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            service.replaceChildren(new Option(messages.choose, ''));
+            data.services.forEach(item => service.add(new Option(`${item.name} — ${item.duration} min`, item.id)));
+            service.disabled = false;
+        } catch (error) {
+            service.innerHTML = `<option value="">${messages.slotsError}</option>`;
+        }
+        updateSummary();
+    }
+
+    async function loadEmployees() {
+        if (activeRequest) activeRequest.abort();
+        employee.disabled = true;
+        employee.replaceChildren(new Option(messages.choose, ''));
+        resetAvailability();
+        if (!establishment.value) {
+            updateSummary();
+            return;
+        }
+        try {
+            const query = new URLSearchParams({etablissement: establishment.value});
+            const response = await fetch(`{{ path('app_booking_employees', {_locale: app.request.locale}) }}?${query}`, {headers: {Accept: 'application/json'}});
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            data.employees.forEach(item => employee.add(new Option(item.name, item.id)));
+            employee.disabled = false;
+        } catch (error) {
+            employee.replaceChildren(new Option(messages.slotsError, ''));
+        }
+        updateSummary();
+    }
+
+    function showStep(step) {
+        document.querySelectorAll('[data-step-panel]').forEach(panel => panel.hidden = panel.dataset.stepPanel !== String(step));
+        document.querySelectorAll('[data-step-indicator]').forEach(item => {
+            const index = Number(item.dataset.stepIndicator);
+            item.classList.toggle('active', index === step);
+            item.classList.toggle('complete', index < step);
+        });
+        document.querySelector('.appointment-main').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+
+    function renderSummary(container) {
+        const values = [
+            [messages.location, establishment.selectedOptions[0]?.textContent || ''],
+            [messages.treatment, service.selectedOptions[0]?.textContent || ''],
+            [messages.specialist, employee.selectedOptions[0]?.textContent || ''],
+            [messages.appointmentDate, document.querySelector('#selected-date-label').textContent],
+            [messages.appointmentTime, slotInput.value.slice(11)]
+        ];
+        if (activePromotionQuote) {
+            values.push([messages.promotion, activePromotionQuote.title || '']);
+            values.push([messages.price, activePromotionQuote.finalPrice]);
+        }
+        container.replaceChildren();
+        values.forEach(([label, value]) => {
+            const row = document.createElement('div');
+            const caption = document.createElement('span');
+            const detail = document.createElement('strong');
+            caption.textContent = label;
+            detail.textContent = value;
+            row.append(caption, detail);
+            container.appendChild(row);
+        });
+    }
+
+    category.addEventListener('change', loadServices);
+    establishment.addEventListener('change', loadEmployees);
+    [employee, service].forEach(select => select.addEventListener('change', () => {
+        resetAvailability();
+        updateSummary();
+        document.querySelector('#schedule-message').textContent = '';
+        clearPromotionQuote();
+    }));
+    offerSelect.addEventListener('change', () => {
+        if (offerSelect.value) promoCodeInput.value = '';
+        clearPromotionQuote();
+    });
+    promoCodeInput.addEventListener('input', () => {
+        if (promoCodeInput.value.trim()) offerSelect.value = '';
+        clearPromotionQuote();
+    });
+    applyPromotionButton.addEventListener('click', updatePromotionQuote);
+    document.querySelector('#month-prev').addEventListener('click', () => {
+        monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() - 1, 1);
+        renderCalendar();
+    });
+    document.querySelector('#month-next').addEventListener('click', () => {
+        monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 1);
+        renderCalendar();
+    });
+    document.querySelector('#continue-details').addEventListener('click', () => {
+        const message = document.querySelector('#schedule-message');
+        if (!establishment.value || !category.value || !service.value || !employee.value) {
+            message.textContent = messages.chooseAll;
+            return;
+        }
+        if (!dateInput.value) {
+            message.textContent = messages.chooseDateFirst;
+            return;
+        }
+        if (!slotInput.value) {
+            message.textContent = messages.chooseSlot;
+            return;
+        }
+        renderSummary(document.querySelector('#appointment-picked'));
+        showStep(2);
+    });
+    document.querySelector('#back-schedule').addEventListener('click', () => showStep(1));
+    document.querySelector('#continue-confirm').addEventListener('click', async () => {
+        const missing = [...document.querySelectorAll('[data-contact-required]')].find(input => !input.value.trim());
+        const email = form.querySelector('input[type="email"]');
+        const message = document.querySelector('#contact-message');
+        message.textContent = '';
+        if (missing || (email?.value && !email.checkValidity())) {
+            message.textContent = messages.fillContact;
+            missing?.focus();
+            showStep(2);
+            return;
+        }
+        if (!await updatePromotionQuote()) {
+            showStep(2);
+            return;
+        }
+        const review = document.querySelector('#appointment-review');
+        renderSummary(review);
+        const name = form.querySelector('[name="name"]')?.value || '{{ customer ? customer.fullName|e('js') : '' }}';
+        const phone = form.querySelector('[name="phone"]')?.value || '{{ customer ? customer.phone|e('js') : '' }}';
+        [[messages.name, name], [messages.phone, phone]].forEach(([label, value]) => {
+            const row = document.createElement('div');
+            const caption = document.createElement('span');
+            const detail = document.createElement('strong');
+            caption.textContent = label;
+            detail.textContent = value;
+            row.append(caption, detail);
+            review.appendChild(row);
+        });
+        showStep(3);
+    });
+    document.querySelector('#back-details').addEventListener('click', () => showStep(2));
+    form.addEventListener('submit', event => {
+        if (!slotInput.value) {
+            event.preventDefault();
+            showStep(1);
+        }
+    });
+
+    renderCalendar();
+    updateSummary();
+})();
+</script>
+{% endblock %}

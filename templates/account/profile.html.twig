@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'account.profile_title'|trans }} — Fleur de Lys{% endblock %}
+{% block body %}
+<section class="page-hero"><h1>{{ 'account.profile_title'|trans }}</h1></section>
+<form class="security-card" method="post">
+    <input type="hidden" name="_token" value="{{ csrf_token('profile_edit') }}">
+    <label>{{ 'auth.name'|trans }}<input name="name" maxlength="120" autocomplete="name" required value="{{ customer.fullName }}"></label>
+    <label>{{ 'auth.email'|trans }}<input type="email" name="email" maxlength="180" autocomplete="email" required value="{{ customer.email }}"></label>
+    <label>{{ 'auth.phone'|trans }}<input name="phone" maxlength="30" autocomplete="tel" value="{{ customer.phone }}"></label>
+    <hr>
+    <p>{{ 'account.password_change_hint'|trans }}</p>
+    <label>{{ 'account.current_password'|trans }}<input type="password" name="current_password" autocomplete="current-password"></label>
+    <label>{{ 'account.new_password'|trans }}<input type="password" name="new_password" minlength="8" autocomplete="new-password"></label>
+    <button type="submit">{{ 'account.save_profile'|trans }}</button>
+</form>
+{% endblock %}

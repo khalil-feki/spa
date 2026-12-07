@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ 'employee.appointments'|trans }} — Fleur de Lys{% endblock %}
+{% block body %}
+<section class="page-hero"><h1>{{ 'employee.appointments'|trans }}</h1></section>
+<section class="account-shell">
+    <div class="appointment-employee-list">
+        {% for appointment in appointments %}
+            <article class="appointment-employee-item">
+                <div>
+                    <span>{{ appointment.slotStart|date('d/m/Y · H:i') }} — {{ appointment.slotEnd|date('H:i') }}</span>
+                    <h2>{{ appointment.guestName }}</h2>
+                    <p>{{ appointment.service.name }} · {{ appointment.etablissement.name }}</p>
+                </div>
+                <div class="appointment-employee-contact">
+                    <a href="tel:{{ appointment.guestPhone }}">{{ appointment.guestPhone }}</a>
+                    {% if appointment.guestEmail %}<a href="mailto:{{ appointment.guestEmail }}">{{ appointment.guestEmail }}</a>{% endif %}
+                    <span class="appointment-status appointment-status-{{ appointment.status }}">{{ ('booking.status.' ~ appointment.status)|trans }}</span>
+                </div>
+            </article>
+        {% else %}
+            <p class="appointment-empty">{{ 'employee.no_appointments'|trans }}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,422 @@
+:root {
+    color-scheme: dark;
+    --gold: #c6a15b;
+    --gold-contrast: #17130b;
+    --theme-surface: #121212;
+    --theme-surface-raised: #1c1c1c;
+    --theme-muted: #9a9a9a;
+    --theme-border: rgba(207, 207, 207, .18);
+    --theme-control: #151515;
+    --theme-control-text: #ededed;
+}
+
+html[data-theme='light'] {
+    color-scheme: light;
+    --gold: #98702f;
+    --gold-contrast: #ffffff;
+    --black: #f5f4f0;
+    --anthracite: #eeece7;
+    --dark: #e6e3dc;
+    --grey: #6d6a63;
+    --silver: #59564f;
+    --text: #25231f;
+    --theme-surface: #ffffff;
+    --theme-surface-raised: #f0eee9;
+    --theme-muted: #6d6a63;
+    --theme-border: rgba(45, 42, 36, .18);
+    --theme-control: #ffffff;
+    --theme-control-text: #25231f;
+}
+
+body {
+    background: var(--black);
+    color: var(--text);
+}
+
+.theme-toggle {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gold);
+    font: 16px/1 var(--sans);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--theme-surface-raised);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--silver);
+    outline-offset: 3px;
+}
+
+.site-header {
+    border-color: var(--theme-border);
+}
+
+.site-header.scrolled {
+    background: rgba(5, 5, 5, .94);
+}
+
+.hero-content,
+.hero-counter,
+.scroll-indicator,
+.wedding-copy,
+.service-card,
+.realisation-card {
+    color: #ededed;
+}
+
+.site-header:not(.scrolled) {
+    color: #ededed;
+}
+
+.site-header:not(.scrolled) .theme-toggle {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.brand-mark,
+.main-nav a:hover,
+.main-nav a.active,
+.header-actions .account-link:hover,
+.languages a:hover {
+    color: var(--gold);
+}
+
+.main-nav a.active::after,
+.hero-line,
+.section-heading::after {
+    background: var(--gold);
+}
+
+.outline-button {
+    border-color: var(--gold);
+}
+
+.outline-button:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--gold-contrast);
+}
+
+.eyebrow,
+.section-heading span,
+.appointment-heading > span,
+.appointment-title > div > span {
+    color: var(--gold);
+}
+
+.text-link,
+.realisation-card > a {
+    border-color: var(--gold);
+}
+
+.space-card .space-icon {
+    border-color: var(--gold);
+}
+
+.space-detail span {
+    color: var(--gold);
+}
+
+.appointment-button {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--gold-contrast);
+}
+
+.appointment-button:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    filter: brightness(.92);
+}
+
+.appointment-steps li.active {
+    color: var(--gold);
+}
+
+.appointment-steps li.active > span,
+.appointment-steps li.complete > span,
+.calendar-day.selected,
+.time-slot.selected,
+.schedule-cell.selected {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--gold-contrast);
+}
+
+.calendar-controls button,
+.appointment-avatar {
+    color: var(--gold);
+}
+
+.appointment-avatar {
+    border-color: var(--gold);
+}
+
+.calendar-day.selected {
+    box-shadow: 0 3px 9px rgba(198, 161, 91, .25);
+}
+
+.time-slot.selected small {
+    color: var(--gold-contrast);
+}
+
+.schedule-cell.selected {
+    border-color: var(--gold) !important;
+    background: var(--gold) !important;
+    color: var(--gold-contrast) !important;
+}
+
+.realisations {
+    background: var(--theme-surface);
+}
+
+.realisation-stage {
+    border-color: var(--theme-border);
+}
+
+.instagram-band {
+    background: linear-gradient(90deg, var(--theme-surface), var(--theme-surface-raised), var(--theme-surface));
+}
+
+.space-card {
+    background: linear-gradient(145deg, var(--theme-surface-raised), var(--theme-surface));
+    border-color: var(--theme-border);
+}
+
+.space-detail {
+    color: var(--theme-muted);
+}
+
+.service-card-image-placeholder {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 75% 20%, rgba(207, 207, 207, .18), transparent 45%),
+        linear-gradient(145deg, var(--theme-surface-raised), var(--theme-surface));
+}
+
+.cta-band {
+    background: linear-gradient(100deg, var(--theme-surface), #c2c2c2 47%, var(--theme-surface));
+    color: #111;
+}
+
+.booking-grid input,
+.booking-grid select,
+.booking-grid textarea,
+.security-card input {
+    border-color: var(--theme-border);
+    background: var(--theme-control);
+    color: var(--theme-control-text);
+}
+
+.security-card,
+.account-card {
+    border-color: var(--theme-border);
+}
+
+.appointment-page {
+    background: radial-gradient(ellipse at 50% 35%, var(--theme-surface-raised) 0, var(--black) 68%);
+}
+
+.appointment-card {
+    background: var(--theme-surface);
+    color: var(--text);
+}
+
+.appointment-sidebar {
+    background: var(--theme-surface-raised);
+    border-color: var(--theme-border);
+}
+
+.appointment-brand,
+.appointment-welcome h2,
+.appointment-title h2,
+.calendar-header h3,
+.times-heading strong,
+.appointment-customer strong,
+.appointment-picked strong,
+.appointment-review strong {
+    color: var(--text);
+}
+
+.appointment-summary,
+.appointment-steps li:not(:last-child)::after {
+    border-color: var(--theme-border);
+}
+
+.appointment-summary p,
+.appointment-steps li,
+.appointment-title p,
+.appointment-selectors label,
+.details-field,
+.appointment-customer,
+.appointment-picked span,
+.appointment-review span {
+    color: var(--theme-muted);
+}
+
+.appointment-steps li > span,
+.calendar-controls button,
+.appointment-back {
+    border-color: var(--theme-border);
+    background: var(--theme-surface);
+    color: var(--text);
+}
+
+.appointment-selectors select,
+.details-field input,
+.details-field textarea {
+    border-color: var(--theme-border);
+    background: var(--theme-control);
+    color: var(--theme-control-text);
+}
+
+.appointment-selectors select:disabled {
+    background: var(--theme-surface-raised);
+    color: var(--theme-muted);
+}
+
+.appointment-calendar-layout,
+.calendar-controls button,
+.calendar-panel,
+.times-panel,
+.calendar-day,
+.time-slot,
+.appointment-picked > div,
+.appointment-review > div,
+.appointment-review-contact > div {
+    border-color: var(--theme-border);
+}
+
+.times-panel,
+.time-slot {
+    background: var(--theme-surface-raised);
+}
+
+.calendar-day {
+    color: var(--text);
+}
+
+.calendar-day.past,
+.calendar-weekdays span,
+.calendar-legend,
+.time-slot small,
+.time-slot em,
+.schedule-legend,
+.appointment-empty {
+    color: var(--theme-muted);
+}
+
+.calendar-day:not(:disabled):hover,
+.time-slot:hover:not(:disabled) {
+    background: var(--theme-surface-raised);
+}
+
+.time-slot {
+    color: var(--text);
+}
+
+.time-slot.busy {
+    background: #fff1f0;
+    border-color: #e9a29e;
+    color: #a73530;
+}
+
+.time-slot.busy small,
+.time-slot.busy em {
+    color: #a73530;
+}
+
+.appointment-customer,
+.appointment-picked > div,
+.appointment-review > div,
+.appointment-review-contact > div {
+    border-color: var(--theme-border);
+    background: var(--theme-surface-raised);
+    color: var(--theme-muted);
+}
+
+.appointment-employee-item {
+    border-color: var(--theme-border);
+    background: var(--theme-surface);
+    color: var(--text);
+}
+
+html[data-theme='light'] .site-header.scrolled {
+    background: rgba(245, 244, 240, .94);
+}
+
+html[data-theme='light'] .site-header {
+    color: var(--text);
+    background: rgba(245, 244, 240, .94);
+    border-bottom-color: rgba(45, 42, 36, .14);
+    backdrop-filter: blur(12px);
+}
+
+html[data-theme='light'] .site-header .theme-toggle {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+html[data-theme='light'] .main-nav.open {
+    border-top: 1px solid var(--theme-border);
+    background: rgba(245, 244, 240, .98);
+}
+
+html[data-theme='light'] .menu-toggle span {
+    background: var(--text);
+}
+
+html[data-theme='light'] .service-card,
+html[data-theme='light'] .realisation-card {
+    color: #ededed;
+}
+
+html[data-theme='light'] .universe-copy p,
+html[data-theme='light'] .space-card p,
+html[data-theme='light'] .appointment-employee-item span,
+html[data-theme='light'] .appointment-employee-item p,
+html[data-theme='light'] .appointment-employee-contact {
+    color: var(--theme-muted);
+}
+
+html[data-theme='light'] .appointment-page {
+    background: radial-gradient(ellipse at 50% 35%, #ffffff 0, #eeece7 75%);
+}
+
+html[data-theme='light'] .appointment-sidebar {
+    background: #f8faf9;
+}
+
+html[data-theme='light'] .appointment-brand {
+    color: #0b4b47;
+}
+
+html[data-theme='light'] .time-slot.busy {
+    background: #fff1f0;
+    border-color: #e9a29e;
+    color: #a73530;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .universe-copy .watermark {
+        right: 0;
+        font-size: 45vw;
+    }
+}

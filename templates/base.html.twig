@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ app.request.locale }}"{% if app.request.locale == 'ar' %} dir="rtl"{% endif %}>
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}Fleur de Lys — Beauty &amp; Spa{% endblock %}</title>
+    <meta name="description" content="Fleur de Lys Beauty &amp; Spa — L'art de prendre soin de vous.">
+    <script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'BeautySalon', 'name': 'Fleur de Lys Beauty & Spa'}|json_encode|raw }}</script>
+    {% block meta %}{% endblock %}
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&family=Noto+Kufi+Arabic:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/themes.css') }}">
+</head>
+<body>
+<header class="site-header" id="site-header"><a class="brand" href="{{ path('app_home', {_locale: app.request.locale}) }}" aria-label="{{ 'nav.home'|trans }}"><span class="brand-mark">⚜</span><span><strong>FLEUR DE LYS</strong><small>BEAUTY &amp; SPA</small></span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+<nav class="main-nav" id="main-nav" aria-label="{{ 'nav.home'|trans }}"><a class="active" href="{{ path('app_home', {_locale: app.request.locale}) }}">{{ 'nav.home'|trans }}</a><a href="{{ path('app_home', {_locale: app.request.locale}) }}#univers">{{ 'nav.about'|trans }}</a><a href="{{ path('app_home', {_locale: app.request.locale}) }}#soins">{{ 'nav.services'|trans }}</a><a href="{{ path('app_home', {_locale: app.request.locale}) }}#realisations">{{ 'nav.realisations'|trans }}</a><a href="{{ path('app_home', {_locale: app.request.locale}) }}#espaces">{{ 'nav.spaces'|trans }}</a><a href="{{ path('app_home', {_locale: app.request.locale}) }}#mariage">{{ 'nav.wedding'|trans }}</a><a href="{{ path('app_home', {_locale: app.request.locale}) }}#contact">{{ 'nav.contact'|trans }}</a></nav>
+<div class="header-actions">{% set currentRoute = app.request.attributes.get('_route')|default('app_home') %}{% set currentParams = app.request.attributes.get('_route_params')|default({}) %}<div class="languages" aria-label="Languages"><a href="{{ path(currentRoute, currentParams|merge({_locale:'fr'})) }}">FR</a><a href="{{ path(currentRoute, currentParams|merge({_locale:'ar'})) }}">AR</a><a href="{{ path(currentRoute, currentParams|merge({_locale:'en'})) }}">EN</a></div>{% if app.user %}{% if is_granted('ROLE_EMPLOYEE') and not is_granted('ROLE_ADMIN') %}<a class="account-link" href="{{ path('app_employee_appointments', {_locale: app.request.locale}) }}">{{ 'employee.appointments'|trans }}</a>{% else %}<a class="account-link" href="{{ path('app_account', {_locale: app.request.locale}) }}">{{ 'nav.account'|trans }}</a>{% endif %}<a class="account-link" href="{{ path('app_logout', {_locale: app.request.locale}) }}">{{ 'nav.logout'|trans }}</a>{% else %}<a class="account-link" href="{{ path('app_login', {_locale: app.request.locale}) }}">{{ 'nav.login'|trans }}</a><a class="account-link register-link" href="{{ path('app_register', {_locale: app.request.locale}) }}">{{ 'nav.register'|trans }}</a>{% endif %}<a class="outline-button" href="{{ path('app_booking', {_locale: app.request.locale}) }}">{{ 'nav.book'|trans }} <span>→</span></a></div></header>
+<main>{% for label,messages in app.flashes %}{% for message in messages %}<div class="flash flash-{{ label }}">{{ message }}</div>{% endfor %}{% endfor %}{% block body %}{% endblock %}</main>
+{% set instagramUrl = site_social_url('instagram_url', 'https://www.instagram.com/fleurdelyspa/') %}
+{% set facebookUrl = site_social_url('facebook_url') %}
+{% set whatsappUrl = 'https://wa.me/' ~ site_whatsapp_number() %}
+{% set whatsappMessage = site_setting('whatsapp_message', 'Bonjour Fleur de Lys') %}
+<footer id="contact" class="site-footer"><div class="footer-brand"><span class="brand-mark">⚜</span><strong>FLEUR DE LYS</strong><em>{{ 'hero.tagline'|trans|replace({'« ': '', ' »': ''}) }}</em></div><div class="footer-links"><a href="#soins">{{ 'footer.services'|trans }}</a><a href="#espaces">{{ 'footer.spaces'|trans }}</a><a href="#mariage">{{ 'footer.wedding'|trans }}</a><a href="{{ path('app_booking', {_locale: app.request.locale}) }}">{{ 'footer.contact'|trans }}</a></div><div class="socials"><a href="{{ instagramUrl }}" target="_blank" rel="noopener">Instagram</a>{% if facebookUrl %}<a href="{{ facebookUrl }}" target="_blank" rel="noopener">Facebook</a>{% endif %}<a href="{{ whatsappUrl }}" target="_blank" rel="noopener">WhatsApp</a></div><p>© {{ 'now'|date('Y') }} Fleur de Lys Beauty &amp; Spa. {{ 'footer.rights'|trans }}</p></footer>
+<a class="whatsapp-float" href="{{ whatsappUrl }}?text={{ whatsappMessage|url_encode }}" target="_blank" rel="noopener" aria-label="{{ 'footer.whatsapp'|trans }}">WA</a>
+<script src="{{ asset('js/app.js') }}" defer></script>
+</body></html>

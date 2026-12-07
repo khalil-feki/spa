@@ -1,0 +1,45 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: mysql://spa:spa-password@database:3306/spa?serverVersion=8.4&charset=utf8mb4
+      MAILER_DSN: smtp://mailer:1025
+      MAILER_FROM: ${MAILER_FROM:-no-reply@fleurdelys.local}
+    volumes:
+      - .:/var/www/html
+      - vendor_data:/var/www/html/vendor
+      - php_cache:/var/www/html/var/cache
+    depends_on:
+      database:
+        condition: service_healthy
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8091:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-spa}
+      MYSQL_USER: ${MYSQL_USER:-spa}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-spa-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-password}
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot-password"]
+      timeout: 5s
+      retries: 20
+    volumes:
+      - database_data:/var/lib/mysql
+
+volumes:
+  database_data:
+  vendor_data:
+  php_cache:

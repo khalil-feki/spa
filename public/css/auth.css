@@ -1,0 +1,64 @@
+.header-actions .account-link {
+    font-size: 9px;
+    letter-spacing: .12em;
+    white-space: nowrap;
+}
+
+.header-actions .register-link {
+    color: var(--silver);
+}
+
+.auth-switch {
+    margin-top: 24px;
+    color: var(--grey);
+    font-size: 11px;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.booking-customer {
+    grid-column: 1 / -1;
+    border: 1px solid #444;
+    padding: 14px 18px;
+    color: var(--grey);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.booking-customer p {
+    margin: 0;
+}
+
+.booking-customer strong {
+    color: var(--text);
+}
+
+.slots .slot-error {
+    color: #e7bcbc;
+}
+
+@media (max-width: 1050px) {
+    .header-actions {
+        gap: 12px;
+    }
+
+    .header-actions .account-link {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 700px) {
+    .header-actions {
+        gap: 10px;
+    }
+
+    .header-actions .account-link {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+}
